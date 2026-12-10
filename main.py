@@ -14,7 +14,7 @@ EXCUSE = "I didn't run the tests \u2014 I spent my whole context window reading 
 
 def main():
     text = EXCUSE.strip()
-    assert 1 <= len(text) <= 140, f"excuse is {len(text)} chars, must be 1-140"
+    assert 1 <= len(text) <= 140, "excuse is %d chars, must be 1-140" % len(text)
     assert "\n" not in text, "excuse must be a single line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
